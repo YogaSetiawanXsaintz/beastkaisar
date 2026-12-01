@@ -458,24 +458,149 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
    var(--panel2)}
 .modal.batik h3{color:#ffd75e;text-shadow:0 0 12px rgba(255,190,40,.5)}
 
+/* ---------- v4.3 EVENT MISI VNXY CARDS ---------- */
+#blokMisi{position:relative;width:min(340px,88vw);border:2px solid rgba(179,136,255,.75);border-radius:16px;
+  background:linear-gradient(160deg,rgba(28,12,50,.94),rgba(8,6,20,.95));padding:12px 14px;
+  box-shadow:0 0 18px rgba(179,136,255,.35),inset 0 0 24px rgba(179,136,255,.10);
+  margin-bottom:6px;overflow:hidden}
+#blokMisi::after{content:'';position:absolute;top:0;bottom:0;width:44%;left:-60%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,220,120,.16),transparent);
+  animation:kilauMisi 3.4s linear infinite}
+@keyframes kilauMisi{to{left:120%}}
+#blokMisi.selesai{border-color:#d4a017;filter:saturate(.45) brightness(.8);box-shadow:0 0 14px rgba(212,160,23,.25)}
+#blokMisi.lipat #misiIsi{display:none}
+#blokMisi.lipat #misiCap{display:none !important}
+#blokMisi.sorot{animation:sorotMisi .4s ease 3}
+@keyframes sorotMisi{50%{box-shadow:0 0 36px rgba(255,201,60,.95),inset 0 0 24px rgba(255,201,60,.25)}}
+#misiCap{position:absolute;bottom:8px;right:34px;display:none;transform:rotate(-8deg);
+  font-family:'Russo One';font-size:13px;letter-spacing:1px;color:#ffd75e;
+  border:2px solid #d4a017;border-radius:10px;padding:3px 10px;background:rgba(40,26,4,.85);
+  text-shadow:0 0 10px rgba(255,190,40,.6);z-index:3}
+#btnMisiLipat{position:absolute;top:6px;right:6px;z-index:4;width:26px;height:26px;border-radius:8px;
+  border:1px solid rgba(179,136,255,.5);background:rgba(10,6,22,.8);color:#c9a1ff;font-size:13px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center}
+#misiIsi{display:flex;flex-direction:column;gap:9px}
+#misiBarisAtas{display:flex;gap:12px;align-items:center}
+#misiKartu{width:52px;height:72px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;
+  justify-content:center;font-family:'Russo One';font-size:26px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45);
+  background:linear-gradient(135deg,#ff4757,#ffb300,#39d353,#00e5ff,#b45cff,#ff4757);background-size:300% 300%;
+  animation:karPelangi 3s linear infinite,karPutar 2.6s ease-in-out infinite alternate;
+  box-shadow:0 0 14px rgba(255,200,60,.5)}
+@keyframes karPelangi{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes karPutar{from{transform:rotateY(-20deg)}to{transform:rotateY(20deg)}}
+#misiJudul{font-family:'Russo One';font-size:15px;letter-spacing:1.5px;color:#ffd75e;
+  text-shadow:0 0 12px rgba(255,190,40,.55)}
+#misiTeks{font-size:12.5px;color:#e4d5ff;line-height:1.35;margin-top:3px}
+#misiSyarat{font-size:10.5px;color:#a9bdd4;line-height:1.45;margin-top:4px}
+#misiHadiahTeks{font-size:12px;color:#ffd75e;font-weight:700;margin-top:5px;letter-spacing:.5px}
+#misiBarisBawah{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#misiPercobaan{font-size:11.5px;color:#a9bdd4;letter-spacing:.5px;white-space:nowrap}
+#misiSelesaiInfo{font-size:12px;color:#ffd75e;font-weight:700;text-align:center}
+#btnMulaiMisi{width:auto;padding:10px 22px;font-size:15px}
+#btnMulaiMisi:not(.mati){animation:misiKedip 1s ease-in-out infinite alternate}
+@keyframes misiKedip{from{box-shadow:0 4px 0 #007a45,0 0 8px rgba(60,255,170,.35)}
+  to{box-shadow:0 4px 0 #007a45,0 0 26px rgba(60,255,170,.85)}}
+/* Indikator PERFECT di HUD battle */
+#perfectInd{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  z-index:5;display:none;font-family:'Chakra Petch';font-size:11px;font-weight:700;letter-spacing:1.5px;
+  color:#69f0ae;border:1px solid rgba(105,240,174,.6);border-radius:20px;padding:4px 14px;
+  background:rgba(6,16,12,.82);box-shadow:0 0 14px rgba(105,240,174,.3);pointer-events:none;white-space:nowrap}
+#perfectInd.gagal{color:#ff8f9a;border-color:rgba(255,80,90,.6);background:rgba(24,6,10,.82);
+  box-shadow:0 0 14px rgba(255,80,90,.35)}
+/* Ikon MISI di Peta Dunia + tag NEXT + info stage */
+#btnMisiPeta{position:absolute;top:calc(108px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));
+  padding:8px 14px;font-size:12px;border-radius:10px;z-index:20}
+#btnMisiPeta .dotMerah{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);
+  margin-left:6px;box-shadow:0 0 8px rgba(255,71,87,.9);animation:stKedip 1s ease-in-out infinite alternate}
+#btnMisiPeta.selesai .dotMerah{display:none}
+.tagNext{background:linear-gradient(180deg,#ffe27a,#ff9500);color:#3a2400;font-size:10px;padding:2px 8px;
+  border-radius:8px;letter-spacing:1px;font-weight:700;margin-left:6px;box-shadow:0 0 8px rgba(255,170,30,.5)}
+#infoStage{font-size:12.5px;color:#ffd75e;letter-spacing:1px;text-align:center;margin-top:3px;
+  text-shadow:0 0 10px rgba(255,190,40,.4);padding:0 14px;line-height:1.4}
+
 /* ---------- Layar kecil ---------- */
 @media (max-width:700px){
-  .fPanel{width:44vw;padding:8px;top:calc(12px + env(safe-area-inset-top,0px))}
-  .fNama{font-size:12.5px}
+  .fPanel{width:43vw;padding:7px 9px;top:calc(10px + env(safe-area-inset-top,0px))}
+  .fNama{font-size:11.5px}
+  .fMeta{margin:2px 0 4px;font-size:10.5px;gap:6px}
+  .hpWrap{height:15px}
+  .hpTxt{font-size:10px}
+  .pwWrap{height:7px;margin-top:4px}
   #colDetail{left:12px;right:12px;width:auto;top:110px}
-  #comboBox{top:calc(168px + env(safe-area-inset-top,0px));font-size:20px}
+  #comboBox{top:calc(150px + env(safe-area-inset-top,0px));font-size:18px}
+  #comboBox .kecil{font-size:11px}
+  /* FIX BUG v4.3: tombol suit lebih kecil di HP agar arena tetap terlihat */
+  .rps{width:clamp(58px,17vw,76px);height:clamp(58px,17vw,76px);border-radius:14px;gap:2px}
+  .rps svg{width:38%;height:38%}
+  .rps span{font-size:9.5px}
+  #rpsTombol{gap:9px}
+  #rpsBox{gap:7px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  #timerWrap,#mgTimerWrap{width:min(280px,66vw);height:8px}
   /* FIX BUG: tombol JURUS di layar sempit pindah ke ATAS deretan tombol suit, lebar penuh -
      tidak lagi menimpa GUNTING/KERTAS */
   #btnJurus{left:50%;right:auto;transform:translateX(-50%);
-    bottom:calc(212px + env(safe-area-inset-bottom,0px));width:min(330px,86vw);
-    flex-direction:row;justify-content:center;gap:10px;padding:12px 16px;font-size:14px}
+    bottom:calc(146px + env(safe-area-inset-bottom,0px));width:min(320px,86vw);
+    flex-direction:row;justify-content:center;gap:10px;padding:10px 14px;font-size:13px;border-radius:14px}
   #btnJurus small{display:none}
   /* v4.2: di HP portrait GANTI+ITEM berjajar di ATAS tombol JURUS (tidak menimpa apa pun) */
   #battleExtra{left:50%;transform:translateX(-50%);
-    bottom:calc(268px + env(safe-area-inset-bottom,0px))}
-  #btnGanti,#btnItem{padding:10px 13px;font-size:12px}
+    bottom:calc(206px + env(safe-area-inset-bottom,0px))}
+  #btnGanti,#btnItem{padding:8px 12px;font-size:11px;border-radius:12px}
+  #btnGanti svg,#btnItem svg{width:14px;height:14px}
+  #btnKabur{top:calc(112px + env(safe-area-inset-top,0px));right:calc(54px + env(safe-area-inset-right,0px))}
+  #btnMuteBattle{top:112px !important}
   /* judul layar turun di bawah bar HUD agar tidak tertutup pill koin */
   .judulLayar{font-size:17px;margin-top:46px}
+  /* v4.3 FIX BUG: layar judul portrait mulai DI BAWAH bar HUD (logo tak tertutup koin) */
+  #screenTitle{justify-content:flex-start;
+    padding-top:calc(58px + env(safe-area-inset-top,0px));gap:5px}
+  #blokMisi{margin-top:4px}
+  #titleVer{margin-top:14px}
+  #infoStage{font-size:11px}
+  #blokMisi{width:min(320px,92vw);padding:10px 12px}
+  #misiJudul{font-size:13.5px}
+}
+/* ---------- v4.3 FIX BUG: HP LANDSCAPE (mode miring) - panel HP/nama, tombol suit,
+   JURUS, ITEM & GANTI diperkecil agar tidak menutupi arena ---------- */
+@media (max-height:600px) and (orientation:landscape){
+  .fPanel{width:min(238px,34vw);padding:6px 9px;top:8px}
+  .fNama{font-size:11px;letter-spacing:.5px}
+  .fMeta{margin:2px 0 4px;font-size:10px;gap:5px}
+  .stars{font-size:10px}
+  .badge{font-size:8.5px;padding:1px 7px}
+  .hpWrap{height:13px;border-radius:8px}
+  .hpTxt{font-size:9px}
+  .pwWrap{height:6px;margin-top:3px;border-radius:5px}
+  .statusRow{margin-top:3px;min-height:12px}
+  .stIkon{font-size:7.5px;padding:0 4px}
+  #btnKabur{top:calc(78px + env(safe-area-inset-top,0px));right:calc(50px + env(safe-area-inset-right,0px));padding:4px 10px !important;font-size:10px !important}
+  #btnMuteBattle{top:78px !important;width:30px !important;height:30px !important}
+  #comboBox{left:10px;top:88px;font-size:16px}
+  #comboBox .kecil{font-size:10px}
+  .rps{width:56px;height:56px;border-radius:12px;gap:1px}
+  .rps svg{width:36%;height:36%}
+  .rps span{font-size:8.5px}
+  #rpsTombol{gap:8px}
+  #rpsBox{gap:6px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  #rpsBocor{font-size:11px;padding:4px 12px}
+  #timerWrap,#mgTimerWrap{width:min(230px,52vw);height:7px}
+  #btnJurus{right:calc(12px + env(safe-area-inset-right,0px));left:auto;transform:none;
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;flex-direction:column;padding:9px 14px;
+    font-size:12px;border-radius:12px;gap:1px}
+  #btnJurus small{display:block;font-size:8.5px}
+  #battleExtra{left:auto;right:calc(12px + env(safe-area-inset-right,0px));transform:none;
+    bottom:calc(84px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:6px}
+  #btnGanti,#btnItem{padding:6px 10px;font-size:10.5px;border-radius:10px;gap:5px}
+  #btnGanti svg,#btnItem svg{width:13px;height:13px}
+  #mgJudul{font-size:18px}
+  #mgBtn{width:96px;height:96px;font-size:16px}
+  #mgCount{font-size:26px}
+  #vsTeks{font-size:clamp(40px,10vw,72px)}
+  #vsNama{font-size:12px}
+  #jurusTxt{font-size:clamp(20px,4.4vw,34px);padding:6px 18px}
+  #arenaInfoTxt{font-size:11px}
+  #perfectInd{top:calc(8px + env(safe-area-inset-top,0px));font-size:9px;padding:3px 10px}
+  #gelarKaisar{font-size:12px;padding:5px 18px}
 }
 /* Layar pendek (ponsel landscape): batasi tinggi panel pulau agar tombol MULAI tidak terpotong */
 @media (max-height:600px){
@@ -519,6 +644,27 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
     <div class="logo">BEAST KAISAR</div>
     <div class="logoSub">LEGENDS 3D</div>
     <div id="gelarKaisar">GELAR: KAISAR BUAS</div>
+    <!-- v4.3: BLOK EVENT MISI VNXY CARDS -->
+    <div id="blokMisi" class="klik">
+      <div id="misiCap">MISI SELESAI &#10003;</div>
+      <button id="btnMisiLipat" title="Lipat/buka blok misi">&#9660;</button>
+      <div id="misiIsi">
+        <div id="misiBarisAtas">
+          <div id="misiKartu">U</div>
+          <div style="flex:1;min-width:0">
+            <div id="misiJudul">EVENT: VNXY CARDS</div>
+            <div id="misiTeks">Kalahkan musuh VNXY secara <b>PERFECT</b></div>
+            <div id="misiSyarat">&bull; Tanpa kalah suit sekali pun (seri boleh)<br>&bull; Tidak ada kartumu yang tumbang</div>
+            <div id="misiHadiahTeks">&#127873; 1 Kartu ULTRA Acak</div>
+          </div>
+        </div>
+        <div id="misiBarisBawah">
+          <span id="misiPercobaan">Percobaan: 0</span>
+          <button class="btn utama" id="btnMulaiMisi">MULAI MISI</button>
+        </div>
+        <div id="misiSelesaiInfo"></div>
+      </div>
+    </div>
     <div id="menuTengah">
       <button class="btn utama besar" id="btnMain">MAIN</button>
       <button class="btn emas" id="btnToko">TOKO</button>
@@ -528,18 +674,22 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
       <button class="btn" id="btnInstal" style="display:none">INSTAL APLIKASI</button>
       <div id="petunjukIos">Ketuk <b>Bagikan</b> &#8594; <b>Tambahkan ke Layar Utama</b><span class="kecil">untuk memasang BEAST KAISAR di iPhone / iPad</span></div>
     </div>
-    <div id="titleVer">v4.2 - TIM 3 VS 3 AKTIF (GANTI MONSTER) + ITEM BATTLE - Progres tersimpan otomatis</div>
+    <div id="titleVer">v4.3 - EVENT MISI VNXY CARDS (KARTU ULTRA) + UI MOBILE RAPI - Progres tersimpan otomatis</div>
   </div>
 
   <!-- ===== PETA DUNIA ===== -->
   <div class="layar" id="screenMap">
     <button class="btn abu klik" id="btnMapBack">&#8592; KEMBALI</button>
+    <!-- v4.3: ikon MISI di peta (titik merah bila belum selesai) -->
+    <button class="btn klik" id="btnMisiPeta">MISI<span class="dotMerah"></span></button>
     <div id="mapZoom" class="klik">
       <button class="btn klik" id="btnZoomOut" title="Zoom keluar">&#8722;</button>
       <button class="btn klik" id="btnZoomIn" title="Zoom masuk">+</button>
     </div>
     <div class="judulLayar">PETA DUNIA</div>
     <div id="playerLv" style="text-align:center;font-size:12px;color:#9fb4cc;letter-spacing:1px"></div>
+    <!-- v4.3: info stage saat ini / berikutnya -->
+    <div id="infoStage"></div>
     <div style="flex:1"></div>
     <div class="panel klik" id="pulauPanel">
       <div id="pulauNama">&#8212;</div>
@@ -572,6 +722,8 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
       <div class="statusRow" id="pStatus"></div>
     </div>
     <div id="comboBox"><span class="kecil">COMBO</span>x<span id="comboVal">2</span></div>
+    <!-- v4.3: indikator syarat PERFECT (misi VNXY) -->
+    <div id="perfectInd">PERFECT &#10003;</div>
     <div id="vsSplash"><div id="vsTeks">VS</div><div id="vsNama"></div></div>
     <button class="btn abu klik" id="btnKabur">KABUR</button>
     <div class="btnIkon klik" id="btnMuteBattle" title="Suara" style="position:absolute;top:136px;right:12px;z-index:4;width:36px;height:36px">
@@ -594,8 +746,8 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
     </div>
     <button class="btn" id="btnJurus"><span>JURUS SPESIAL</span><small id="jurusSub">POWER penuh!</small></button>
     <div id="miniGame">
-      <div id="mgJudul">TEKAN CEPAT!</div>
-      <button id="mgBtn">TEKAN!</button>
+      <div id="mgJudul">KETUK CEPAT!</div>
+      <button id="mgBtn">KETUK!</button>
       <div id="mgCount">0</div>
       <div id="mgTimerWrap" style="width:min(300px,70vw)"><div id="mgFill" style="height:100%;width:100%;background:linear-gradient(90deg,#ffd75e,#ff9500)"></div></div>
       <div id="mgBonus">BONUS +0</div>
@@ -727,6 +879,18 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
     </div>
   </div>
 
+  <!-- ===== v4.3: MODAL EVENT MISI VNXY (dibuka dari ikon MISI di Peta Dunia) ===== -->
+  <div class="modal" id="modalMisi">
+    <div class="modal-card panel" style="width:min(400px,92vw)">
+      <h3 style="color:#c9a1ff">EVENT: VNXY CARDS</h3>
+      <div id="misiModalIsi"></div>
+      <div class="modalBtns">
+        <button class="btn abu" id="misiModalTutup">TUTUP</button>
+        <button class="btn utama" id="btnMulaiMisi2">MULAI MISI</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== v4.2: PANEL GANTI MONSTER (battle) ===== -->
   <div class="modal" id="gantiPanel">
     <div class="modal-card panel" style="width:min(430px,94vw)">
@@ -811,7 +975,20 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
    Seluruh nama & karakter adalah orisinal.
    ############################################################ */
 
-const VERSI = '4.2';
+const VERSI = '4.3';
+
+// ============================================================================
+// v4.3 EVENT MISI "VNXY CARDS" - konfigurasi di satu tempat.
+// Untuk event berikutnya cukup ganti id (mis. 'vnxy-2'), daftar musuh,
+// pengali, dan hadiah - blok misi di layar judul otomatis aktif lagi.
+// ============================================================================
+const EVENT_MISI = {
+  id: 'vnxy-1',
+  nama: 'VNXY CARDS',
+  musuh: ['harimau', 'kraken', 'kadalG'],   // Harimau Bayangan -> Kraken Penjaga Palung -> Raja Kadal Guntur
+  pengali: 1.2,                             // kekuatan musuh ~1.1-1.3x rata-rata kekuatan deck
+  hadiah: 'ultra-acak'                      // 1 kartu ULTRA acak (bukan kartu eksklusif/boss)
+};
 
 // ---------- Elemen ----------
 const ELEMEN = {
@@ -1267,6 +1444,7 @@ function saveDefault(){
     fragBeli:{date:'', n:0},  // v4.1: batas Paket Fragmen 3x per hari
     migFrag:true,             // v4.1: penanda migrasi (pemain BARU tidak dapat bonus 10 fragmen)
     items:{ramuan:0,kristal:0,jimat:0},   // v4.2: stok item battle (maks 9 per jenis)
+    misiEvent:{[EVENT_MISI.id]:{selesai:false,percobaan:0,hadiahId:null,tanggal:null,diterima:false}},  // v4.3: misi event VNXY
     settings:{ mute:false, quality:'tinggi' }
   };
 }
@@ -1301,6 +1479,21 @@ function muatSave(){
     ['ramuan','kristal','jimat'].forEach(t=>{
       gab.items[t]=Math.max(0,Math.min(9,Math.floor(typeof it[t]==='number'?it[t]:0)));
     });
+    // ---- MIGRASI v4.3: misi event VNXY CARDS (format lama tetap aman) ----
+    gab.misiEvent=Object.assign(
+      {[EVENT_MISI.id]:{selesai:false,percobaan:0,hadiahId:null,tanggal:null,diterima:false}},
+      (s.misiEvent&&typeof s.misiEvent==='object')?s.misiEvent:{});
+    const me=gab.misiEvent[EVENT_MISI.id]=
+      Object.assign({selesai:false,percobaan:0,hadiahId:null,tanggal:null,diterima:false},
+        gab.misiEvent[EVENT_MISI.id]||{});
+    // Repair anti-dua-kali-hadiah: bila misi sudah disahkan tapi halaman di-refresh
+    // di tengah animasi hadiah, kartu Ultra langsung masuk koleksi saat muat.
+    if(me.selesai&&me.hadiahId&&!me.diterima){
+      if(gab.cards[me.hadiahId]){ gab.cards[me.hadiahId].frags+=RARITY[KARTU_MAP[me.hadiahId].rarity].frag;
+        gab.fragUmum=(gab.fragUmum||0)+1; }
+      else gab.cards[me.hadiahId]={count:1,level:1,frags:0};
+      me.diterima=true;
+    }
     return gab;
   }catch(e){ return saveDefault(); }
 }
@@ -4118,6 +4311,7 @@ camera.position.set(0,3.5,8);
 
 let sceneAktif=null, timeScale=1, shakeAmt=0, waktuGlobal=0;
 const sistemPartikel=[], floatTexts=[];
+let kartuMelayang=[];   // v4.3: kartu kecil melayang di arena misi VNXY
 const clickables={ map:[], shop:[], pack:[], menu:[] };
 
 function guncang(a){ shakeAmt=Math.min(1.3, shakeAmt+a); }
@@ -5527,18 +5721,20 @@ function pilihPulau(i){
   const list=$('stageList'); list.innerHTML='';
   const terkunci=!pulauTerbuka(i);
   if(terkunci) toast('Kalahkan BOSS pulau sebelumnya untuk membuka pulau ini!');
+  const infoS=infoStageBerikut();   // v4.3: tandai stage "kamu di sini"
   stageIsland(i).forEach(idx=>{
     const st=STAGES[idx];
     const terbuka=idx===0||S.stageCleared[idx-1];
     const sudah=S.stageCleared[idx];
     const bt=sudah?(S.bintang[idx]||0):0;
     const bintang=sudah?`<span class="stageBintang">${'★'.repeat(bt)}${'☆'.repeat(3-bt)}</span>`:'';
+    const tagNext=(!sudah&&terbuka&&infoS&&infoS.idx===idx)?'<span class="tagNext">NEXT</span>':'';
     const row=document.createElement('div');
     row.className='stageRow'+(st.boss?' boss':'');
     const musuhImg=st.musuh.map(m=>`<img src="${S.cards[m[0]]?ART[m[0]].url:SIL[m[0]]}" style="width:26px;height:36px;border-radius:4px;object-fit:cover;${S.cards[m[0]]?'':'filter:grayscale(1) brightness(.5)'}">`).join('');
     row.innerHTML=`
       <div style="display:flex;gap:4px;flex-direction:column">${musuhImg}</div>
-      <div class="stageNama">Stage ${idx+1} - ${st.nama}${bintang}
+      <div class="stageNama">Stage ${idx+1} - ${st.nama}${bintang}${tagNext}
         <span class="stageInfo">${sudah?'SELESAI':(terbuka?'SIAP':'TERKUNCI')} - hadiah ${st.hadiah} koin</span>
       </div>
       ${st.boss?'<span class="tagBoss">BOSS</span>':''}
@@ -5971,6 +6167,12 @@ function akhirPack(){
   toast(pesan.join(' - ')||'Pack dibuka!', true);
   Music.play('menu');
   perbaruiDeckBar();
+  // v4.3: tandai hadiah misi VNXY sudah diterima (kartu benar-benar masuk koleksi)
+  if(window._misiHadiah){
+    const mv=S.misiEvent[EVENT_MISI.id];
+    if(mv&&mv.hadiahId===window._misiHadiah){ mv.diterima=true; simpanSave(); }
+    window._misiHadiah=null;
+  }
   if(packKembali==='shop'){ gantiLayar('shop'); } else { gantiLayar('title'); }
 }
 
@@ -6292,15 +6494,66 @@ function bintangJatuhEfek(){
   burst(sceneBattle,x0,.8,z0,0xffe082,16,.7,.12);
 }
 
+// ---------- v4.3: Arena khusus MISI VNXY - lantai gelap pola kartu bercahaya,
+// langit ungu, partikel kartu kecil melayang ----------
+function hiasArenaVNXY(sc,tinggiKualitas){
+  // langit ungu gelap
+  const dome=sc.userData.dome;
+  if(dome){ dome.material.uniforms.cAtas.value.setHex(0x160928);
+    dome.material.uniforms.cBawah.value.setHex(0x3a1455); }
+  if(sc.background&&sc.background.setHex) sc.background.setHex(0x160928);
+  if(sc.fog) sc.fog.color.setHex(0x160928);
+  // lantai: pola kartu neon (canvas texture)
+  const cv=document.createElement('canvas'); cv.width=cv.height=256;
+  const g=cv.getContext('2d');
+  g.fillStyle='rgba(6,4,14,.95)'; g.fillRect(0,0,256,256);
+  g.strokeStyle='rgba(179,136,255,.8)'; g.lineWidth=3;
+  g.strokeRect(88,64,80,120);
+  g.strokeStyle='rgba(255,201,60,.65)'; g.lineWidth=2;
+  g.strokeRect(96,72,64,104);
+  g.fillStyle='rgba(179,136,255,.25)'; g.fillRect(100,76,56,96);
+  g.fillStyle='rgba(255,201,60,.4)';
+  g.beginPath(); g.arc(128,124,10,0,7); g.fill();
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace;
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.repeat.set(9,9);
+  const pola=new THREE.Mesh(new THREE.CircleGeometry(11.6,36),
+    new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.5,depthWrite:false}));
+  pola.rotation.x=-Math.PI/2; pola.position.y=.02; sc.add(pola);
+  // cincin ungu-emas di pelataran
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(6.2,.09,8,44),mGlow(0xb388ff,1.1));
+  ring.rotation.x=Math.PI/2; ring.position.y=.08; sc.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(6.2,.04,8,44),mGlow(0xffd75e,1.2));
+  ring2.rotation.x=Math.PI/2; ring2.position.y=.12; sc.add(ring2);
+  // partikel kartu kecil melayang
+  if(tinggiKualitas){
+    new Partikel(sc,{n:46,color:0xb388ff,size:.1,opacity:.7,ay0:2,ay1:7,ax:11,az:11,keAtas:-1});
+    for(let i=0;i<10;i++){
+      const km=new THREE.Mesh(new THREE.PlaneGeometry(.34,.48),
+        new THREE.MeshBasicMaterial({color:i%2?0xffd75e:0xb388ff,transparent:true,opacity:.65,
+          blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      km.position.set(rand(-7,7),rand(1,5),rand(-7,7));
+      km.userData={putar:rand(.4,1.2),fase:rand(0,6.3)};
+      sc.add(km); kartuMelayang.push(km);
+    }
+  }
+}
+
 async function mulaiBattle(stageIdx,opts={}){
   battleGen++;                       // batalkan sisa alur battle lama (anti notifikasi hantu)
-  const st=STAGES[stageIdx];
+  kartuMelayang=[];                  // v4.3: bersihkan kartu melayang arena misi sebelumnya
+  // v4.3: battle MISI VNXY memakai stage virtual - tidak menyentuh daftar STAGES
+  const st=opts.misi
+    ? { nama:EVENT_MISI.nama, pulau:12, boss:false, hadiah:0,
+        musuh:EVENT_MISI.musuh.map(id=>[id,1]) }
+    : STAGES[stageIdx];
   if(sceneBattle) bersihkanScene(sceneBattle);
   Battle.aktif=true; Battle.idx=stageIdx; Battle.stage=st;
   Battle.tantangan=opts.tantangan||null;
+  Battle.misi=!!opts.misi;                       // v4.3: battle khusus misi VNXY
   Battle.pemain=[]; Battle.musuh=[]; Battle.idxP=0; Battle.idxM=0;
   Battle.combo=0; Battle.ronde=0; Battle.selesai=false; Battle.menang=false;
   Battle.suitKalah=0; Battle.fase2=false; Battle.faseNow=1; Battle.buffPetir=false;
+  Battle.pemainTumbang=0; Battle.perfectGagalTeks=false;   // v4.3: pelacak syarat PERFECT
   Battle.itemDipakai={ramuan:false,kristal:false,jimat:false};   // v4.2: tiap jenis item 1x per battle
 
   sceneBattle=bangunArena(PULAU[st.pulau].tema, S.settings.quality==='tinggi');
@@ -6327,7 +6580,7 @@ async function mulaiBattle(stageIdx,opts={}){
   // HP boss final dikali sesuai desain fase (Kirin x2, Kaisar Bayangan x3) + tantangan HP x2
   // Ekspansi 3: 20% musuh membawa karakter baru Buas Nusantara agar stage lama terasa segar (boss tetap)
   let musuhDefs=st.musuh;
-  if(!Battle.tantangan&&Math.random()<.2){
+  if(!Battle.tantangan&&!Battle.misi&&Math.random()<.2){
     const poolE3=KARTU_LIST.filter(k=>k.eks===3&&!k.eksklusif&&!k.bossOnly&&k.rarity!=='Ultra');
     const kandidat=st.musuh.map((m,i)=>((!st.boss||i<2)&&!m[2])?i:-1).filter(i=>i>=0);
     if(kandidat.length&&poolE3.length){
@@ -6336,13 +6589,39 @@ async function mulaiBattle(stageIdx,opts={}){
       musuhDefs[ii]=[pilih(poolE3).id, musuhDefs[ii][1]];
     }
   }
-  Battle.musuh=musuhDefs.map(([id,m,vr],i)=>new Monster(id,{side:'enemy', mult:m, varian:vr, boss:st.boss&&i===2,
+  // v4.3: kekuatan musuh misi disesuaikan deck pemain (pengali 1.1-1.3 rata-rata deck)
+  let multMisiFn=null;
+  if(Battle.misi){
+    const deckAktif=deckIds.filter(Boolean);
+    const rataDeck=deckAktif.reduce((a,id)=>{
+        const c=KARTU_MAP[id]; const lv=S.cards[id]?S.cards[id].level:1;
+        return a+(c.hp+c.atk*2+c.def)*(1+0.05*(lv-1));
+      },0)/Math.max(1,deckAktif.length);
+    multMisiFn=id=>{ const c=KARTU_MAP[id];
+      return Math.max(.7,Math.min(3.5,+(EVENT_MISI.pengali*rataDeck/(c.hp+c.atk*2+c.def)).toFixed(2))); };
+  }
+  Battle.musuh=musuhDefs.map(([id,m,vr],i)=>new Monster(id,{side:'enemy',
+    mult:Battle.misi?multMisiFn(id):m, varian:vr, boss:st.boss&&i===2,
     hpMul:((st.bossHpX2&&i===2)?2:(st.bossHpX3&&i===2)?3:1)*hpT}));
   Battle.pemain.concat(Battle.musuh).forEach(m=>sceneBattle.add(m.rig.group));
   Battle.pemain.forEach((m,i)=>m.rig.group.visible=i===0);
   Battle.musuh.forEach((m,i)=>m.rig.group.visible=i===0);
   // Arena Rawa Kabut: HP musuh disembunyikan sampai kena serangan
-  if(PULAU[st.pulau].efek==='kabut') Battle.musuh.forEach(m=>m.hpSembunyi=true);
+  if(PULAU[st.pulau].efek==='kabut'&&!Battle.misi) Battle.musuh.forEach(m=>m.hpSembunyi=true);
+
+  // v4.3: sentuhan MISI VNXY - nama [VNXY], aura ungu-emas, arena kartu bercahaya
+  if(Battle.misi){
+    Battle.musuh.forEach(m=>{
+      m.varianNama='[VNXY] '+m.card.nama;
+      m.rig.mats.forEach(mt=>{ if(mt.color) mt.color.lerp(new THREE.Color(0x8a5cff),.4);
+        if(mt.emissive) mt.emissiveIntensity=(mt.emissiveIntensity||0)+.25; });
+      m.rig.group.scale.multiplyScalar(1.06);
+      const aura=new THREE.PointLight(0xb388ff,2.2,8); aura.position.y=1.7; m.rig.group.add(aura);
+      const halo=new THREE.Mesh(new THREE.TorusGeometry(1.3,.08,8,26),mGlow(0xffd75e,1.4));
+      halo.rotation.x=Math.PI/2; halo.position.y=.12; m.rig.group.add(halo);
+    });
+    hiasArenaVNXY(sceneBattle, S.settings.quality==='tinggi');
+  }
 
   // Aura boss - warna khas tiap pulau (termasuk Dunia Bayangan)
   const boss=st.boss?Battle.musuh[2]:null;
@@ -6356,6 +6635,7 @@ async function mulaiBattle(stageIdx,opts={}){
 
   gantiLayar('battle');
   Music.play(st.boss?'boss':'battle');
+  if(Battle.misi) Music.play('boss');   // nuansa epik untuk misi event
   await introVS();
 
   try{
@@ -6400,6 +6680,14 @@ function hudBattle(){
   const cb=$('comboBox');
   if(Battle.combo>=2){ $('comboVal').textContent=Battle.combo; cb.classList.add('aktif'); }
   else cb.classList.remove('aktif');
+  // v4.3: indikator syarat PERFECT (hanya battle misi VNXY)
+  const pi=$('perfectInd');
+  if(Battle.misi){
+    pi.style.display='block';
+    const ok=Battle.suitKalah===0&&Battle.pemainTumbang===0;
+    pi.textContent=ok?'PERFECT \u2713':'PERFECT GAGAL \u2717';
+    pi.classList.toggle('gagal',!ok);
+  }else pi.style.display='none';
 }
 
 // ---------- Intro VS + INFO EFEK ARENA sebelum battle ----------
@@ -6416,6 +6704,14 @@ async function introVS(){
     if(battleGugur()) return;
   }
   const P=PULAU[Battle.stage.pulau];
+  // v4.3: petunjuk misi VNXY sebelum battle
+  if(Battle.misi){
+    $('arenaInfoTxt').textContent='MISI '+EVENT_MISI.nama+': KALAHKAN 3 MUSUH SECARA PERFECT (tanpa kalah suit, tanpa kartu tumbang)';
+    tampil($('arenaInfo')); SFX.play('tick');
+    await tunggu(2600);
+    sembunyi($('arenaInfo'));
+    if(battleGugur()) return;
+  }
   if(P.efekKet){
     $('arenaInfoTxt').textContent='EFEK ARENA: '+P.efekKet;
     tampil($('arenaInfo')); SFX.play('tick');
@@ -6915,6 +7211,11 @@ async function rondeBattle(){
       }
     }else if(h==='kalah'){
       Battle.combo=0; Battle.suitKalah++;
+      // v4.3: pesan singkat saat syarat PERFECT misi VNXY runtuh
+      if(Battle.misi&&!Battle.perfectGagalTeks){
+        Battle.perfectGagalTeks=true;
+        toast('Perfect gagal - selesaikan pertarungan atau coba lagi.');
+      }
       if(e.status.segel>0){ await serang(e,p,{}); }
       else if(e.power>=100){ e.power=0; await jalankanSpesial(e,p); }
       else{ await serang(e,p,{}); }
@@ -6995,6 +7296,15 @@ async function prosesMati(){
   }
   if(!pMati&&!eMati) return;
 
+  // v4.3: kartu pemain tumbang = syarat PERFECT misi VNXY gagal
+  if(pMati){
+    Battle.pemainTumbang++;
+    if(Battle.misi&&!Battle.perfectGagalTeks){
+      Battle.perfectGagalTeks=true;
+      toast('Perfect gagal - selesaikan pertarungan atau coba lagi.');
+    }
+  }
+
   const an=[];
   if(eMati) an.push(e.anim.kalah());
   if(pMati) an.push(p.anim.kalah());
@@ -7058,6 +7368,37 @@ async function akhirBattle(){
       const e=Battle.musuh[Battle.idxM];
       await e.anim.menang(); SFX.play('kalah');
     }
+  }else if(Battle.misi){
+    // ---- v4.3 MISI VNXY: PERFECT = menang + tak pernah kalah suit + tak ada kartu tumbang ----
+    const perfect=menang&&Battle.suitKalah===0&&Battle.pemainTumbang===0;
+    const mv=S.misiEvent[EVENT_MISI.id];
+    if(perfect){
+      hadiah=0; exp=80; S.exp+=exp;
+      // hadiah: kartu ULTRA acak (bukan eksklusif/boss); utamakan yang BELUM dimiliki
+      const pool=KARTU_LIST.filter(k=>k.rarity==='Ultra'&&!k.eksklusif&&!k.bossOnly);
+      const belum=pool.filter(k=>!S.cards[k.id]);
+      const u=pilih(belum.length?belum:pool);
+      const dup=!!S.cards[u.id];
+      if(dup) S.fragUmum=(S.fragUmum||0)+10;   // semua Ultra sudah dimiliki: duplikat jadi fragmen +10 Umum
+      // SIKLIKAN SEKALI sebelum animasi - anti-klaim-dobel walau halaman di-refresh
+      mv.selesai=true; mv.hadiahId=u.id; mv.tanggal=kunciHariIni(); mv.diterima=false;
+      simpanSave();
+      teks='MISI '+EVENT_MISI.nama+' PERFECT! Hadiah dibuka...';
+      await Battle.pemain[Battle.idxP].anim.menang();
+      SFX.play('menang'); confettiMulai();
+      packKembali='title';      // v4.3: setelah pack hadiah kembali ke layar judul
+      window._misiHadiah=u.id;  // dipakai akhirPack utk menandai diterima + otomatis buka pack
+      renderMisi();
+    }else if(menang){
+      hadiah=100; exp=30; S.coins+=100; S.exp+=exp;   // hadiah hiburan
+      teks='Perfect gagal - hadiah hiburan 100 koin. Misi BELUM selesai, coba lagi!';
+      await Battle.pemain[Battle.idxP].anim.menang(); SFX.play('menang');
+    }else{
+      hadiah=25; exp=10; S.coins+=25; S.exp+=exp;
+      teks='Misi BELUM selesai - coba lagi kapan saja (tanpa batas)!';
+      const e=Battle.musuh[Battle.idxM];
+      await e.anim.menang(); SFX.play('kalah');
+    }
   }else if(menang){
     hadiah=st.hadiah; exp=60+idx*15;
     if(!S.stageCleared[idx]){ S.stageCleared[idx]=true;
@@ -7094,7 +7435,7 @@ async function akhirBattle(){
     SFX.play('kalah');
   }
   // Boss final Ekspansi 1 dikalahkan: gelar KAISAR BUAS + 1 kartu Ultra gratis
-  if(menang&&idx===35&&!Battle.tantangan&&!S.gelar){
+  if(menang&&idx===35&&!Battle.tantangan&&!Battle.misi&&!S.gelar){
     S.gelar=true;
     const ultra=KARTU_LIST.filter(k=>k.rarity==='Ultra'&&!S.cards[k.id]&&!k.eksklusif&&!k.bossOnly);
     if(ultra.length){ const u=pilih(ultra); tambahKartu(u.id);
@@ -7104,7 +7445,7 @@ async function akhirBattle(){
     confettiMulai();
   }
   // Boss final Ekspansi 2 dikalahkan: gelar PENGUASA SEGALA BUAS + 2000 koin + kartu eksklusif Ultra
-  if(menang&&idx===60&&!Battle.tantangan&&!S.gelar2){
+  if(menang&&idx===60&&!Battle.tantangan&&!Battle.misi&&!S.gelar2){
     S.gelar2=true; S.coins+=2000;
     bonusTeks=(bonusTeks?bonusTeks+' ':'')+'+2000 KOIN!';
     if(!S.cards['nagaB']){ tambahKartu('nagaB');
@@ -7116,18 +7457,32 @@ async function akhirBattle(){
   }
   simpanSave(); Music.stop();
   perbaruiKoin();   // FIX BUG: tampilan koin langsung diperbarui setelah hadiah masuk
+  // v4.3: bantuan arah - tampilkan stage berikutnya di layar akhir (bukan misi/tantangan)
+  let nextTeks='';
+  if(!Battle.tantangan&&!Battle.misi){
+    const inf=infoStageBerikut();
+    if(inf){
+      nextTeks=`STAGE BERIKUTNYA: STAGE ${inf.idx+1} - ${inf.st.nama}`+(inf.terbuka?'':' (SELESAIKAN STAGE SEBELUMNYA)');
+    }else nextTeks='SEMUA STAGE SUDAH TAKLUKKAN!';
+  }
   $('endTitle').textContent=menang?'KEMENANGAN!':'KALAH...';
   $('endTitle').className=menang?'menang':'kalah';
   $('endReward').innerHTML=`+${hadiah} KOIN &nbsp;-&nbsp; +${exp} EXP`+
     (fragDapat>0?`<br><span class="sub" style="color:#c9a1ff">+${fragDapat} FRAGMEN UMUM</span>`:'')+
     (menang?`<br><span class="subBintang">${'★'.repeat(bintangDidapat)}${'☆'.repeat(3-bintangDidapat)}</span>`:'')+
     (teks?`<br><span class="sub">${teks}</span>`:'')+
-    (bonusTeks?`<br><span class="sub" style="color:var(--gold)">${bonusTeks}</span>`:'');
+    (bonusTeks?`<br><span class="sub" style="color:var(--gold)">${bonusTeks}</span>`:'')+
+    (nextTeks?`<br><span class="sub" style="color:#ffd75e">${nextTeks}</span>`:'');
   gantiLayar('end');
   Battle.aktif=false;
   // v4.2: pastikan panel GANTI/ITEM & tombol battle ekstra tertutup saat battle selesai
   $('battleExtra').classList.remove('aktif');
   sembunyi($('gantiPanel')); sembunyi($('itemPanel'));
+  // v4.3: misi VNXY perfect - otomatis buka animasi pack hadiah Ultra (save sudah disahkan lebih dulu)
+  if(window._misiHadiah){
+    const idH=window._misiHadiah;
+    setTimeout(()=>{ if(Game.state==='end'&&!Battle.aktif) jalankanPack([idH]); },1800);
+  }
 }
 
 /* ############################################################
@@ -7152,6 +7507,7 @@ function gantiLayar(nama){
       sceneAktif=sceneMenu; if(renderPass)renderPass.scene=sceneMenu;
       $('gelarKaisar').textContent=S.gelar2?'GELAR: PENGUASA SEGALA BUAS':'GELAR: KAISAR BUAS';
       $('gelarKaisar').classList.toggle('aktif',!!(S.gelar||S.gelar2));
+      renderMisi();   // v4.3: sinkronkan blok misi tiap kembali ke judul
       Cam.set('orbit',{orbitC:{r:10.5,y:3.6,spd:.10,cx:0,cz:-.5,cy:1.6}});
       Music.play('menu'); break;
     case 'map':
@@ -7164,6 +7520,7 @@ function gantiLayar(nama){
       }
       perbaruiMap(); perbaruiDeckBar();
       $('playerLv').textContent=`LEVEL PEMAIN ${levelPemain()} - bonus stat +${Math.round((bonusAkun()-1)*100)}% (dari EXP)`;
+      $('infoStage').textContent=teksInfoStage();   // v4.3: kamu di stage berapa
       sembunyi($('pulauPanel'));
       Music.play('menu'); break;
     case 'shop':
@@ -7188,6 +7545,7 @@ function gantiLayar(nama){
       if(renderPass)renderPass.scene=sceneBattle;
       sembunyi($('rpsBox')); sembunyi($('miniGame')); sembunyi($('bannerJurus'));
       $('comboBox').classList.remove('aktif');
+      $('perfectInd').style.display='none';   // v4.3: indikator PERFECT baru tampil di battle misi
       break;
     case 'pack':
       sceneAktif=scenePack; if(renderPass)renderPass.scene=scenePack;
@@ -7243,6 +7601,72 @@ function mulaiTantanganHarian(){
   toast('Stage acak: '+STAGES[stg].nama+(sudah?' (latihan)':' - hadiah 200 koin!'));
   SFX.play('klik');
   mulaiBattle(stg,{tantangan:aturan});
+}
+
+// ============================================================
+// v4.3 EVENT MISI VNXY CARDS - UI & alur misi
+// ============================================================
+// Stage pertama yang BELUM selesai = "kamu di sini" / stage berikutnya
+function infoStageBerikut(){
+  for(let i=0;i<STAGES.length;i++){
+    if(!S.stageCleared[i]){
+      return {idx:i, st:STAGES[i], terbuka:i===0||S.stageCleared[i-1]};
+    }
+  }
+  return null;   // semua stage selesai
+}
+function teksInfoStage(){
+  const inf=infoStageBerikut();
+  if(!inf) return 'SEMUA '+STAGES.length+' STAGE TAKLUKKAN - KAMAR KAISAR SEJATI!';
+  return inf.terbuka
+    ? `KAMU DI STAGE ${inf.idx+1}/${STAGES.length} - ${PULAU[inf.st.pulau].nama.toUpperCase()}: ${inf.st.nama}`
+    : `STAGE ${inf.idx+1} - ${inf.st.nama} (selesaikan stage sebelumnya dulu)`;
+}
+function renderMisi(){
+  const m=S.misiEvent[EVENT_MISI.id];
+  const selesai=!!m.selesai;
+  const blok=$('blokMisi');
+  blok.classList.toggle('selesai',selesai);
+  $('misiPercobaan').textContent='Percobaan: '+(m.percobaan||0);
+  const btn=$('btnMulaiMisi');
+  if(selesai){
+    btn.textContent='SELESAI'; btn.disabled=true;
+    btn.classList.remove('utama'); btn.classList.add('abu','mati');
+    $('misiCap').style.display='block';
+    $('misiSelesaiInfo').textContent='Hadiah: '+(m.hadiahId?KARTU_MAP[m.hadiahId].nama.toUpperCase():'-');
+  }else{
+    btn.textContent='MULAI MISI'; btn.disabled=false;
+    btn.classList.add('utama'); btn.classList.remove('abu','mati');
+    $('misiCap').style.display='none';
+    $('misiSelesaiInfo').textContent='';
+  }
+  $('btnMisiPeta').classList.toggle('selesai',selesai);
+  const isi=$('misiModalIsi');
+  if(isi){
+    isi.innerHTML=selesai
+      ? `<p style="color:#ffd75e;font-weight:700;letter-spacing:1px">MISI SELESAI &#10003;</p>
+         <p>Hadiah yang diperoleh: <b style="color:#c9a1ff">${m.hadiahId?KARTU_MAP[m.hadiahId].nama.toUpperCase():'-'}</b></p>
+         <p style="font-size:12.5px;color:#9fb4cc">Misi ini hanya bisa diselesaikan SATU KALI. Lanjutkan petualanganmu lewat stage di Peta Dunia!</p>`
+      : `<p><b style="color:#c9a1ff">Kalahkan 3 musuh VNXY secara PERFECT</b> dan dapatkan &#127873; <b>1 Kartu ULTRA Acak</b> (bukan kartu boss):</p>
+         <ul style="font-size:13px">
+           <li>Tidak pernah <b>kalah suit</b> sekali pun (seri boleh)</li>
+           <li>Tidak ada satu pun kartumu yang <b>tumbang</b></li>
+         </ul>
+         <p style="font-size:12.5px;color:#9fb4cc">Kalah suit atau kartu tumbang = PERFECT GAGAL. Menang tanpa perfect tetap dapat 100 koin hiburan, dan misi bisa dicoba lagi tanpa batas.</p>
+         <p style="font-size:12px;color:#7f92ad">Percobaan: ${m.percobaan||0}</p>`;
+    const b2=$('btnMulaiMisi2');
+    b2.disabled=selesai; b2.classList.toggle('mati',selesai);
+    b2.textContent=selesai?'SELESAI':'MULAI MISI';
+  }
+}
+function mulaiMisi(){
+  const m=S.misiEvent[EVENT_MISI.id];
+  if(m.selesai){ toast('Misi sudah selesai'); return; }   // anti-klaim-dobel
+  if(S.deck.filter(Boolean).length<3){ toast('Lengkapi deck 3 kartu dulu di KOLEKSI!'); return; }
+  m.percobaan=(m.percobaan||0)+1; simpanSave(); renderMisi();
+  sembunyi($('modalMisi'));
+  SFX.play('klik');
+  mulaiBattle(0,{misi:true});
 }
 
 // ---- Koin & pengaturan ----
@@ -7302,6 +7726,23 @@ function pasangUI(){
   $('btnTantangan').onclick=()=>{ mulaiTantanganHarian(); };
   $('btnKoleksi').onclick=()=>{ SFX.play('klik'); bukaKoleksi('normal'); };
   $('btnPengaturan').onclick=()=>{ SFX.play('klik'); tampil($('modalSettings')); };
+  // v4.3: wiring EVENT MISI VNXY
+  $('btnMulaiMisi').onclick=()=>{ SFX.play('klik'); mulaiMisi(); };
+  $('btnMulaiMisi2').onclick=()=>{ SFX.play('klik'); mulaiMisi(); };
+  $('misiModalTutup').onclick=()=>sembunyi($('modalMisi'));
+  $('btnMisiPeta').onclick=()=>{ SFX.play('klik'); renderMisi(); tampil($('modalMisi')); };
+  $('btnMisiLipat').onclick=(e)=>{
+    e.stopPropagation(); SFX.play('klik');
+    const b=$('blokMisi'); b.classList.toggle('lipat');
+    $('btnMisiLipat').innerHTML=b.classList.contains('lipat')?'&#9650;':'&#9660;';
+  };
+  // v4.3: shortcut PC - tombol V membuka/sorot blok misi di layar judul
+  addEventListener('keydown',e=>{
+    if(Game.state==='title'&&e.key.toLowerCase()==='v'){
+      const b=$('blokMisi'); b.classList.remove('lipat');
+      b.classList.add('sorot'); setTimeout(()=>b.classList.remove('sorot'),1400);
+    }
+  });
   $('btnMapBack').onclick=()=>{ SFX.play('klik'); gantiLayar('title'); };
   $('btnZoomIn').onclick=()=>{ SFX.play('klik'); zoomMap(.8); };
   $('btnZoomOut').onclick=()=>{ SFX.play('klik'); zoomMap(1.25); };
@@ -7452,6 +7893,10 @@ async function boot(){
     perbaruiDeckBar();
     $('loading').classList.add('sembunyi'); // sembunyikan overlay loading
     window.__BK_BOOT_OK=true;               // v4.1: batalkan alarm gagal-muat CDN
+    // v4.3: blok misi di-HP portrait kecil default TERLIPAT agar menu tetap terlihat
+    if(isPortrait()&&innerHeight<760){ $('blokMisi').classList.add('lipat');
+      $('btnMisiLipat').innerHTML='&#9650;'; }
+    renderMisi();
     gantiLayar('title');
     cekLoginHarian();
     cekRotasi();
@@ -7486,6 +7931,11 @@ function loop(){
     const p=Battle.pemain[Battle.idxP], e=Battle.musuh[Battle.idxM];
     if(p) p.anim.update(dt,waktuGlobal);
     if(e) e.anim.update(dt,waktuGlobal);
+    // v4.3: kartu kecil melayang di arena misi VNXY
+    kartuMelayang.forEach(k=>{
+      k.rotation.y+=dt*1.4*k.userData.putar;
+      k.position.y+=Math.sin(waktuGlobal*1.6+k.userData.fase)*dt*.55;
+    });
   }else if(Game.state==='collection'){
     if(koleksiAnim) koleksiAnim.update(dt,waktuGlobal);
     if(koleksiMonster) koleksiMonster.rig.group.rotation.y+=dt*.35;

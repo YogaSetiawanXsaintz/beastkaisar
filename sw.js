@@ -10,7 +10,7 @@
      precache saat INSTAL sehingga game jalan 100% offline.
    ============================================================ */
 
-const CACHE_VERSI = 'bk-v4';
+const CACHE_VERSI = 'bk-v5';
 
 const DAFTAR_ASET = [
   // Halaman & manifest
@@ -57,7 +57,7 @@ self.addEventListener('install', (event) => {
 });
 
 /* ---------- AKTIVASI: hapus semua cache versi lama ----------
-   Update otomatis: begitu SW bk-v4 aktif, cache bk-v3 dan
+   Update otomatis: begitu SW bk-v5 aktif, cache bk-v4 dan
    sebelumnya langsung dibuang. */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -73,7 +73,10 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/* ---------- FETCH: strategi CACHE-FIRST ----------
+/* ---------- FETCH: strategi per tipe file ----------
+   v4.3: index.html (navigasi) memakai NETWORK-FIRST - ambil dari internet
+   dulu supaya pemain langsung melihat versi baru begitu online; saat offline
+   jatuh ke cache. File lain (lib, font, ikon, dll.) tetap CACHE-FIRST:
    1. Ada di cache  -> langsung balas dari cache (offline tetap jalan).
    2. Tidak ada     -> ambil dari jaringan, lalu simpan salinannya.
    3. Jaringan gagal untuk navigasi -> fallback ke index.html. */
@@ -81,6 +84,27 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
+  // ---- index.html: NETWORK-FIRST ----
+  const url = new URL(req.url);
+  const navigasi = req.mode === 'navigate' || url.pathname.endsWith('/index.html');
+  if (navigasi) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const salinan = res.clone();
+            caches.open(CACHE_VERSI).then((cache) => cache.put('./index.html', salinan));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match('./index.html').then((h) => h || Response.error())
+        )
+    );
+    return;
+  }
+
+  // ---- file lain: CACHE-FIRST ----
   event.respondWith(
     caches.match(req).then((dariCache) => {
       if (dariCache) return dariCache;
