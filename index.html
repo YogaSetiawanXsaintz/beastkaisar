@@ -462,7 +462,7 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
 #blokMisi{position:relative;width:min(340px,88vw);border:2px solid rgba(179,136,255,.75);border-radius:16px;
   background:linear-gradient(160deg,rgba(28,12,50,.94),rgba(8,6,20,.95));padding:12px 14px;
   box-shadow:0 0 18px rgba(179,136,255,.35),inset 0 0 24px rgba(179,136,255,.10);
-  margin-bottom:6px;overflow:hidden}
+  margin-bottom:6px;overflow:hidden;flex:0 0 auto}
 #blokMisi::after{content:'';position:absolute;top:0;bottom:0;width:44%;left:-60%;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(255,220,120,.16),transparent);
   animation:kilauMisi 3.4s linear infinite}
@@ -470,6 +470,12 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
 #blokMisi.selesai{border-color:#d4a017;filter:saturate(.45) brightness(.8);box-shadow:0 0 14px rgba(212,160,23,.25)}
 #blokMisi.lipat #misiIsi{display:none}
 #blokMisi.lipat #misiCap{display:none !important}
+/* v4.4: strip terlipat tetap memberi tahu isinya */
+#blokMisi.lipat::before{content:'EVENT: VNXY CARDS \25BC';position:absolute;left:16px;top:50%;
+  transform:translateY(-50%);font-family:'Russo One';font-size:11.5px;letter-spacing:1.5px;color:#c9a1ff;
+  text-shadow:0 0 8px rgba(179,136,255,.6);white-space:nowrap}
+#blokMisi.lipat.selesai::before{content:'EVENT: VNXY CARDS \2014 SELESAI \2713';color:#ffd75e;
+  text-shadow:0 0 8px rgba(255,190,40,.6)}
 #blokMisi.sorot{animation:sorotMisi .4s ease 3}
 @keyframes sorotMisi{50%{box-shadow:0 0 36px rgba(255,201,60,.95),inset 0 0 24px rgba(255,201,60,.25)}}
 #misiCap{position:absolute;bottom:8px;right:34px;display:none;transform:rotate(-8deg);
@@ -495,7 +501,7 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
 #misiHadiahTeks{font-size:12px;color:#ffd75e;font-weight:700;margin-top:5px;letter-spacing:.5px}
 #misiBarisBawah{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #misiPercobaan{font-size:11.5px;color:#a9bdd4;letter-spacing:.5px;white-space:nowrap}
-#misiSelesaiInfo{font-size:12px;color:#ffd75e;font-weight:700;text-align:center}
+#misiSelesaiInfo{font-size:12px;color:#ffd75e;font-weight:700;text-align:left;padding-right:136px}
 #btnMulaiMisi{width:auto;padding:10px 22px;font-size:15px}
 #btnMulaiMisi:not(.mati){animation:misiKedip 1s ease-in-out infinite alternate}
 @keyframes misiKedip{from{box-shadow:0 4px 0 #007a45,0 0 8px rgba(60,255,170,.35)}
@@ -520,12 +526,13 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
 
 /* ---------- Layar kecil ---------- */
 @media (max-width:700px){
-  .fPanel{width:43vw;padding:7px 9px;top:calc(10px + env(safe-area-inset-top,0px))}
-  .fNama{font-size:11.5px}
-  .fMeta{margin:2px 0 4px;font-size:10.5px;gap:6px}
-  .hpWrap{height:15px}
-  .hpTxt{font-size:10px}
-  .pwWrap{height:7px;margin-top:4px}
+  /* v4.4: panel HP lebih ramping di ponsel agar arena tetap terlihat */
+  .fPanel{width:min(43vw,200px);padding:6px 8px;top:calc(10px + env(safe-area-inset-top,0px))}
+  .fNama{font-size:11px}
+  .fMeta{margin:2px 0 3px;font-size:10.5px;gap:6px}
+  .hpWrap{height:14px}
+  .hpTxt{font-size:9.5px}
+  .pwWrap{height:6px;margin-top:3px}
   #colDetail{left:12px;right:12px;width:auto;top:110px}
   #comboBox{top:calc(150px + env(safe-area-inset-top,0px));font-size:18px}
   #comboBox .kecil{font-size:11px}
@@ -539,12 +546,13 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
   /* FIX BUG: tombol JURUS di layar sempit pindah ke ATAS deretan tombol suit, lebar penuh -
      tidak lagi menimpa GUNTING/KERTAS */
   #btnJurus{left:50%;right:auto;transform:translateX(-50%);
-    bottom:calc(146px + env(safe-area-inset-bottom,0px));width:min(320px,86vw);
-    flex-direction:row;justify-content:center;gap:10px;padding:10px 14px;font-size:13px;border-radius:14px}
+    bottom:calc(118px + env(safe-area-inset-bottom,0px));width:min(320px,86vw);
+    flex-direction:row;justify-content:center;gap:10px;padding:9px 14px;font-size:13px;border-radius:14px}
   #btnJurus small{display:none}
   /* v4.2: di HP portrait GANTI+ITEM berjajar di ATAS tombol JURUS (tidak menimpa apa pun) */
+  /* v4.4: jarak antar-deret dirapatkan agar tidak ada tumpukan mengambang */
   #battleExtra{left:50%;transform:translateX(-50%);
-    bottom:calc(206px + env(safe-area-inset-bottom,0px))}
+    bottom:calc(176px + env(safe-area-inset-bottom,0px))}
   #btnGanti,#btnItem{padding:8px 12px;font-size:11px;border-radius:12px}
   #btnGanti svg,#btnItem svg{width:14px;height:14px}
   #btnKabur{top:calc(112px + env(safe-area-inset-top,0px));right:calc(54px + env(safe-area-inset-right,0px))}
@@ -559,19 +567,32 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
   #infoStage{font-size:11px}
   #blokMisi{width:min(320px,92vw);padding:10px 12px}
   #misiJudul{font-size:13.5px}
+  /* v4.4: pill PERFECT turun DI BAWAH panel HP agar tidak menimpa nama monster */
+  #perfectInd{top:calc(104px + env(safe-area-inset-top,0px));font-size:10px;padding:3px 12px}
+  /* v4.4: teks bar deck tidak lagi menggumpal jadi banyak baris di layar sempit */
+  #deckInfo{font-size:10.5px;line-height:1.3}
+}
+
+/* ---------- v4.4 FIX: PETA DUNIA portrait - judul & info stage tidak lagi
+   tertutup tombol KEMBALI/MISI (MISI pindah ke kanan atas, judul turun) ---------- */
+@media (max-width:700px) and (orientation:portrait){
+  #btnMapBack{padding:6px 10px;font-size:11px;top:calc(58px + env(safe-area-inset-top,0px))}
+  #btnMisiPeta{top:calc(58px + env(safe-area-inset-top,0px));left:auto;
+    right:calc(14px + env(safe-area-inset-right,0px));padding:6px 10px;font-size:11px}
+  #screenMap .judulLayar{margin-top:104px}
 }
 /* ---------- v4.3 FIX BUG: HP LANDSCAPE (mode miring) - panel HP/nama, tombol suit,
    JURUS, ITEM & GANTI diperkecil agar tidak menutupi arena ---------- */
 @media (max-height:600px) and (orientation:landscape){
-  .fPanel{width:min(238px,34vw);padding:6px 9px;top:8px}
+  .fPanel{width:min(238px,34vw);padding:5px 8px;top:8px}
   .fNama{font-size:11px;letter-spacing:.5px}
-  .fMeta{margin:2px 0 4px;font-size:10px;gap:5px}
+  .fMeta{margin:2px 0 3px;font-size:10px;gap:5px}
   .stars{font-size:10px}
   .badge{font-size:8.5px;padding:1px 7px}
-  .hpWrap{height:13px;border-radius:8px}
+  .hpWrap{height:12px;border-radius:8px}
   .hpTxt{font-size:9px}
-  .pwWrap{height:6px;margin-top:3px;border-radius:5px}
-  .statusRow{margin-top:3px;min-height:12px}
+  .pwWrap{height:5px;margin-top:3px;border-radius:5px}
+  .statusRow{margin-top:2px;min-height:11px}
   .stIkon{font-size:7.5px;padding:0 4px}
   #btnKabur{top:calc(78px + env(safe-area-inset-top,0px));right:calc(50px + env(safe-area-inset-right,0px));padding:4px 10px !important;font-size:10px !important}
   #btnMuteBattle{top:78px !important;width:30px !important;height:30px !important}
@@ -585,11 +606,12 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
   #rpsBocor{font-size:11px;padding:4px 12px}
   #timerWrap,#mgTimerWrap{width:min(230px,52vw);height:7px}
   #btnJurus{right:calc(12px + env(safe-area-inset-right,0px));left:auto;transform:none;
-    bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;flex-direction:column;padding:9px 14px;
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;flex-direction:column;padding:8px 12px;
     font-size:12px;border-radius:12px;gap:1px}
   #btnJurus small{display:block;font-size:8.5px}
+  /* v4.4: GANTI/ITEM dinaikkan sedikit - JURUS tidak lagi menempel tombol GANTI */
   #battleExtra{left:auto;right:calc(12px + env(safe-area-inset-right,0px));transform:none;
-    bottom:calc(84px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:6px}
+    bottom:calc(96px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:6px}
   #btnGanti,#btnItem{padding:6px 10px;font-size:10.5px;border-radius:10px;gap:5px}
   #btnGanti svg,#btnItem svg{width:13px;height:13px}
   #mgJudul{font-size:18px}
@@ -601,6 +623,17 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
   #arenaInfoTxt{font-size:11px}
   #perfectInd{top:calc(8px + env(safe-area-inset-top,0px));font-size:9px;padding:3px 10px}
   #gelarKaisar{font-size:12px;padding:5px 18px}
+  /* ---- v4.4: LAYAR JUDUL landscape - menu grid 2 kolom agar semua tombol muat ---- */
+  #screenTitle{justify-content:flex-start;gap:5px;overflow-y:auto;
+    padding-top:calc(8px + env(safe-area-inset-top,0px))}
+  .logo{font-size:clamp(22px,7vh,40px)}
+  .logoSub{font-size:clamp(11px,2.8vh,15px);letter-spacing:6px}
+  #blokMisi{width:min(420px,60vw)}
+  #menuTengah{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(480px,92vw)}
+  #menuTengah .btn{padding:8px 10px;font-size:12.5px;width:auto}
+  #btnMain,#btnInstal,#petunjukIos{grid-column:1/-1}
+  #petunjukIos{font-size:10px}
+  #titleVer{margin-top:2px;font-size:10px}
 }
 /* Layar pendek (ponsel landscape): batasi tinggi panel pulau agar tombol MULAI tidak terpotong */
 @media (max-height:600px){
@@ -654,7 +687,7 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
           <div style="flex:1;min-width:0">
             <div id="misiJudul">EVENT: VNXY CARDS</div>
             <div id="misiTeks">Kalahkan musuh VNXY secara <b>PERFECT</b></div>
-            <div id="misiSyarat">&bull; Tanpa kalah suit sekali pun (seri boleh)<br>&bull; Tidak ada kartumu yang tumbang</div>
+            <div id="misiSyarat">&bull; Kalahkan <b>3 musuh</b><br>&bull; Tidak ada satu pun kartumu yang tumbang</div>
             <div id="misiHadiahTeks">&#127873; 1 Kartu ULTRA Acak</div>
           </div>
         </div>
@@ -674,7 +707,7 @@ h1,h2,h3,.fJudul,.btn,.logo{font-family:'Russo One','Chakra Petch',sans-serif}
       <button class="btn" id="btnInstal" style="display:none">INSTAL APLIKASI</button>
       <div id="petunjukIos">Ketuk <b>Bagikan</b> &#8594; <b>Tambahkan ke Layar Utama</b><span class="kecil">untuk memasang BEAST KAISAR di iPhone / iPad</span></div>
     </div>
-    <div id="titleVer">v4.3 - EVENT MISI VNXY CARDS (KARTU ULTRA) + UI MOBILE RAPI - Progres tersimpan otomatis</div>
+    <div id="titleVer">v4.4 - UI MOBILE DIRAPIKAN + MISI VNXY: PERFECT CUKUP TANPA KARTU TUMBANG - Progres tersimpan otomatis</div>
   </div>
 
   <!-- ===== PETA DUNIA ===== -->
@@ -6684,7 +6717,7 @@ function hudBattle(){
   const pi=$('perfectInd');
   if(Battle.misi){
     pi.style.display='block';
-    const ok=Battle.suitKalah===0&&Battle.pemainTumbang===0;
+    const ok=Battle.pemainTumbang===0;   // v4.4: PERFECT hanya soal kartu tidak tumbang
     pi.textContent=ok?'PERFECT \u2713':'PERFECT GAGAL \u2717';
     pi.classList.toggle('gagal',!ok);
   }else pi.style.display='none';
@@ -6706,7 +6739,7 @@ async function introVS(){
   const P=PULAU[Battle.stage.pulau];
   // v4.3: petunjuk misi VNXY sebelum battle
   if(Battle.misi){
-    $('arenaInfoTxt').textContent='MISI '+EVENT_MISI.nama+': KALAHKAN 3 MUSUH SECARA PERFECT (tanpa kalah suit, tanpa kartu tumbang)';
+    $('arenaInfoTxt').textContent='MISI '+EVENT_MISI.nama+': KALAHKAN 3 MUSUH SECARA PERFECT (tidak ada kartu tumbang)';
     tampil($('arenaInfo')); SFX.play('tick');
     await tunggu(2600);
     sembunyi($('arenaInfo'));
@@ -7210,12 +7243,8 @@ async function rondeBattle(){
         else{ e.power=0; await jalankanSpesial(e,p); }
       }
     }else if(h==='kalah'){
-      Battle.combo=0; Battle.suitKalah++;
-      // v4.3: pesan singkat saat syarat PERFECT misi VNXY runtuh
-      if(Battle.misi&&!Battle.perfectGagalTeks){
-        Battle.perfectGagalTeks=true;
-        toast('Perfect gagal - selesaikan pertarungan atau coba lagi.');
-      }
+      Battle.combo=0; Battle.suitKalah++;   // suitKalah masih dihitung utk bintang stage biasa
+      // v4.4: kalah suit TIDAK lagi merusak PERFECT misi VNXY (hanya kartu tumbang)
       if(e.status.segel>0){ await serang(e,p,{}); }
       else if(e.power>=100){ e.power=0; await jalankanSpesial(e,p); }
       else{ await serang(e,p,{}); }
@@ -7296,7 +7325,7 @@ async function prosesMati(){
   }
   if(!pMati&&!eMati) return;
 
-  // v4.3: kartu pemain tumbang = syarat PERFECT misi VNXY gagal
+  // v4.4: kartu pemain tumbang = SATU-SATUNYA syarat gagal PERFECT misi VNXY
   if(pMati){
     Battle.pemainTumbang++;
     if(Battle.misi&&!Battle.perfectGagalTeks){
@@ -7369,8 +7398,8 @@ async function akhirBattle(){
       await e.anim.menang(); SFX.play('kalah');
     }
   }else if(Battle.misi){
-    // ---- v4.3 MISI VNXY: PERFECT = menang + tak pernah kalah suit + tak ada kartu tumbang ----
-    const perfect=menang&&Battle.suitKalah===0&&Battle.pemainTumbang===0;
+    // ---- v4.4 MISI VNXY: PERFECT = menang + TIDAK ADA kartu tumbang (kalah suit tidak masalah) ----
+    const perfect=menang&&Battle.pemainTumbang===0;
     const mv=S.misiEvent[EVENT_MISI.id];
     if(perfect){
       hadiah=0; exp=80; S.exp+=exp;
@@ -7648,11 +7677,11 @@ function renderMisi(){
          <p>Hadiah yang diperoleh: <b style="color:#c9a1ff">${m.hadiahId?KARTU_MAP[m.hadiahId].nama.toUpperCase():'-'}</b></p>
          <p style="font-size:12.5px;color:#9fb4cc">Misi ini hanya bisa diselesaikan SATU KALI. Lanjutkan petualanganmu lewat stage di Peta Dunia!</p>`
       : `<p><b style="color:#c9a1ff">Kalahkan 3 musuh VNXY secara PERFECT</b> dan dapatkan &#127873; <b>1 Kartu ULTRA Acak</b> (bukan kartu boss):</p>
+         <p style="font-size:12.5px;color:#e4d5ff">Musuhnya hanya 3: <b>Harimau Bayangan</b> &#8594; <b>Kraken Penjaga Palung</b> &#8594; <b>Raja Kadal Guntur</b></p>
          <ul style="font-size:13px">
-           <li>Tidak pernah <b>kalah suit</b> sekali pun (seri boleh)</li>
            <li>Tidak ada satu pun kartumu yang <b>tumbang</b></li>
          </ul>
-         <p style="font-size:12.5px;color:#9fb4cc">Kalah suit atau kartu tumbang = PERFECT GAGAL. Menang tanpa perfect tetap dapat 100 koin hiburan, dan misi bisa dicoba lagi tanpa batas.</p>
+         <p style="font-size:12.5px;color:#9fb4cc">Kartumu tumbang = PERFECT GAGAL. Kalah/seri suit tidak masalah. Menang tanpa perfect tetap dapat 100 koin hiburan, dan misi bisa dicoba lagi tanpa batas.</p>
          <p style="font-size:12px;color:#7f92ad">Percobaan: ${m.percobaan||0}</p>`;
     const b2=$('btnMulaiMisi2');
     b2.disabled=selesai; b2.classList.toggle('mati',selesai);
@@ -7893,8 +7922,10 @@ async function boot(){
     perbaruiDeckBar();
     $('loading').classList.add('sembunyi'); // sembunyikan overlay loading
     window.__BK_BOOT_OK=true;               // v4.1: batalkan alarm gagal-muat CDN
-    // v4.3: blok misi di-HP portrait kecil default TERLIPAT agar menu tetap terlihat
-    if(isPortrait()&&innerHeight<760){ $('blokMisi').classList.add('lipat');
+    // v4.3/v4.4: blok misi di layar pendek default TERLIPAT agar menu tetap terlihat
+    // (portrait < 760px atau landscape < 540px tinggi)
+    if((isPortrait()&&innerHeight<760)||(!isPortrait()&&innerHeight<540)){
+      $('blokMisi').classList.add('lipat');
       $('btnMisiLipat').innerHTML='&#9650;'; }
     renderMisi();
     gantiLayar('title');
